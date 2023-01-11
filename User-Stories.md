@@ -110,6 +110,16 @@ ye
 
 ### Search Reviews
 
+* As a logged in or logged out user, I want to be able to search through the reviews of a specific business.
+  * I can use a search bar for specific keywords to search through the reviews that have been posted.
+    * So I can find a review with a specific product that I need in order to see if the business stocks it or to view other users' opinions of the product.
+
+### Filter Reviews
+
+* As a logged in or logged out user, I want to be able to filter through all reviews using my desired filters.
+  * I can utilize a filter to filter through the reviews that are the highest rated or lowest rated.
+    * So I can evaluate the business by viewing it's highest and lowest rated reviews.
+
 
 
 

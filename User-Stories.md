@@ -21,8 +21,7 @@
 ### Demo User
 
 * As an unregistered and unauthorized user, I would like an easy to find and clear button on the landing page to allow me to visit the site as a demo-user without signing up or logging in.
-  * When I'm on either the `/signup` or `/login` pages:
-    * I can click on a Demo User button to log me in and allow me access as a normal user so that I can easily test the site's features and functionality without needing to sign up or enter credentials.
+  * I can click on a Demo User button to log me in and allow me access as a normal user so that I can easily test the site's features and functionality without needing to sign up or enter credentials.
 
 ### Log Out
 

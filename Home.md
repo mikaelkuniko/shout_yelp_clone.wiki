@@ -1,1 +1,22 @@
-Welcome to the Yelp Clone wiki! This is a website clone of Yelp using Python and React to emulate Yelp's functionality and features.
+# Welcome to the Yelp Clone wiki! 
+This is a website clone of Yelp using Python and React to emulate Yelp's functionality and features.
+
+## [User Stories](https://github.com/mikaelkuniko/yelp-clone/wiki/User-Stories)
+
+Details and ideas for user functionality.
+
+## [Feature List](https://github.com/mikaelkuniko/yelp-clone/wiki/Features-List)
+
+Details for application features.
+
+## [API Documentation]
+
+API routes used to interact with database.
+
+## [Database Schema]
+
+Schema of the SQLite3 database used for Yelp clone.
+
+## [Redux Store Shape]
+
+Pseudocode used to visualize Redux Store Shape.

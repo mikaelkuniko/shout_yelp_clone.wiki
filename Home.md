@@ -5,7 +5,7 @@ This is a website clone of Yelp using Python and React to emulate Yelp's functio
 
 Details and ideas for user functionality.
 
-## [Feature List](https://github.com/mikaelkuniko/yelp-clone/wiki/Features-List)
+## [Feature List](https://github.com/mikaelkuniko/yelp_clone/wiki/Features-List)
 
 Details for application features.
 

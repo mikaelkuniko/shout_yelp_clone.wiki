@@ -9,7 +9,7 @@ Details for application features.
 
 Details and ideas for user functionality.
 
-## [API Documentation]
+## [API Documentation](https://github.com/mikaelkuniko/yelp_clone/wiki/API-Documentation)
 
 API routes used to interact with database.
 

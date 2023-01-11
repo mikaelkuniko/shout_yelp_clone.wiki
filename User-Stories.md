@@ -58,7 +58,7 @@
 * As a logged in user, I want to be able to interact with other reviews by clicking a button associated with the review being helpful, cool, or interesting.
     * I can click the associated button to interact with another user's review.
       * So that I can provide my opinion to other user's reviews.
-
+ye
 
 ## Business Page
 
@@ -92,5 +92,26 @@
 * As a logged in and verified user, I want to be able to delete my business by clicking a Delete button associated with the business page anywhere that business page appears.
     * I can click "Delete" to permanently delete a business page I have created.
       * The "Delete" button will verify that I want to delete the business.
-      * So that if I have closed down my business , I can easily remove my business page.
+      * So that if I have closed down my business, I can easily remove my business page.
+
+## Search / Filter
+
+### Search Business Pages
+
+* As a logged in or logged out user, I want to be able to search through desired businesses.
+  * I can use a search bar to search through the businesses that have been posted.
+    * So I can find a business that has the type of products I need.
+
+### Filter Business Pages
+
+* As a logged in or logged out user, I want to be able to filter through all businesses using my desired filters.
+  * I can utilize a filter to filter through the businesses that are the highest rated or open currently.
+    * So I can choose a business that is currently open and has the highest reviews.
+
+### Search Reviews
+
+
+
+
+
 

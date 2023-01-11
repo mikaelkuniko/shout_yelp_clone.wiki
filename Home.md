@@ -21,6 +21,6 @@ Schema of the SQLAlchemy database used for Yelp clone.
 
 Pseudocode used to visualize Redux Store Shape.
 
-## [Wireframe]
+## [Wireframe](https://github.com/mikaelkuniko/yelp_clone/wiki/Wireframe)
 
 Outline for CSS design of the Yelp Clone.

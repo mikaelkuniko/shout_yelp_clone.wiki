@@ -17,6 +17,6 @@ API routes used to interact with database.
 
 Schema of the SQLAlchemy database used for Yelp clone.
 
-## [Redux Store Shape]
+## [Redux Store Shape](https://github.com/mikaelkuniko/yelp_clone/wiki/Redux-Store-Shape)
 
 Pseudocode used to visualize Redux Store Shape.

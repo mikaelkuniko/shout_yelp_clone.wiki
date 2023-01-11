@@ -13,9 +13,9 @@ Details and ideas for user functionality.
 
 API routes used to interact with database.
 
-## [Database Schema]
+## [Database Schema](https://github.com/mikaelkuniko/yelp_clone/wiki/Database-Schema)
 
-Schema of the SQLite3 database used for Yelp clone.
+Schema of the SQLAlchemy database used for Yelp clone.
 
 ## [Redux Store Shape]
 

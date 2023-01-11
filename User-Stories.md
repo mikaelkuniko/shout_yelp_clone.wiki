@@ -77,9 +77,17 @@ ye
     * I can view the most relevant businesses.
       * So that I can view businesses and their details.
 
+* As a logged in or logged out user, I want to be able to ask businesses questions regarding their services.
+    * I can ask the businesses my own questions.
+      * So that I can ask businesses if they stock a certain product or are open on a specific holiday.
+
 * As a logged in and verified owner, I want to be able to respond to other user's reviews by clicking a 'Reply' button to any associated user review.
    * I can interact with my customers.
-     * So that I can provide feedback with customers' opinions.
+     * So that I can provide feedback for customers' opinions.
+
+* As a logged in and verified owner, I want to be able to respond to other user's questions by clicking a 'Reply' button to any associated user question.
+   * I can interact with my customers.
+     * So that I can provide relevant answers for customers' questions.
 
 ### Updating Business Pages
 
@@ -119,6 +127,18 @@ ye
 * As a logged in or logged out user, I want to be able to filter through all reviews using my desired filters.
   * I can utilize a filter to filter through the reviews that are the highest rated or lowest rated.
     * So I can evaluate the business by viewing it's highest and lowest rated reviews.
+
+## Maps
+
+### Location based services
+
+* As a logged in or logged out user, I want to be asked to allow location based services.
+  * I can allow location based services to the current session I am on.
+    * So I can protect my own privacy.
+
+* As a logged in or logged out user, I want to see which businesses are located near me or near a desired location.
+  * I can set a location to view businesses near a current location.
+    * So I can plan to eat a restaurant or visit a business that is located near my vacation location.
 
 
 

@@ -1,6 +1,7 @@
 # Wireframe
 ## Home Page
 * Header (flex-direction: column)
+
   * Nav-bar (flex-direction: column)
     * Upper-Nav (flex-direction: row)
       * Upper-left-home
@@ -26,7 +27,28 @@
       * service-title
       * service-button
 
-* Body
+* Body (flex-direction: column)
+
+  * recent-activities (flex-direction: column, bottom-border: solid .5px grey)
+    * recent-activities-header
+    * recent-activities-card-container (flex-direction: row, flex-wrap: wrap, justify-content: space-between)
+      * recent-activities-card (flex-direction: column, margin: 32px, 0px, 0px,0px)
+        * activity-header (flex-direction: row)
+          * user-image
+          * activity-header-right-container (flex-direction: column)
+            * User-name
+            * activity 
+        * activity-image
+        * activity-review-container (flex-direction: column)
+          * business-name
+          * review-stars (optional)
+          * review (optional)
+          * continue-reading-link
+    * show-more-activities button
+
+  * categories-container (flex-direction: column)
+
+* Footer
 
 
 

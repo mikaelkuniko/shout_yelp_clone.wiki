@@ -223,16 +223,24 @@ user's information.
     }
     ```
 
-## SPOTS
+## BUSINESS
 
-### Get all Spots
-
-Returns all the spots.
+### Get Business based off name in search form or filter (rating, review, or location)
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/biz/<biz_id>
+  * Body: none
+
+### Get all Businesses
+
+Returns at least 10 restaurants on one page.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/biz
   * Body: none
 
 * Successful Response
@@ -241,38 +249,14 @@ Returns all the spots.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "Spots": [
-        {
-          "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
+### Get all Businesses owned by the Current User
 
-### Get all Spots owned by the Current User
-
-Returns all the spots owned (created) by the current user.
+Returns all the businesses owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/current
+  * URL: /api/biz/current
   * Body: none
 
 * Successful Response
@@ -281,38 +265,14 @@ Returns all the spots owned (created) by the current user.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "Spots": [
-        {
-          "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "avgRating": 4.5,
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
+### Get details of a Business from an id
 
-### Get details of a Spot from an id
-
-Returns the details of a spot specified by its id.
+Returns the details of a business specified by its id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId
+  * URL: /api/biz/<biz_id>
   * Body: none
 
 * Successful Response
@@ -322,80 +282,25 @@ Returns the details of a spot specified by its id.
   * Body:
 
     ```json
-    {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36" ,
-      "numReviews": 5,
-      "avgStarRating": 4.5,
-      "SpotImages": [
-        {
-          "id": 1,
-          "url": "image url",
-          "preview": true
-        },
-        {
-          "id": 2,
-          "url": "image url",
-          "preview": false
-        }
-      ],
-      "Owner": {
-        "id": 1,
-        "firstName": "John",
-        "lastName": "Smith"
-      }
-    }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
+### Create a Business
 
-### Create a Spot
-
-Creates and returns a new spot.
+Creates and returns a new business.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots
+  * URL: /api/biz
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
-    }
-    ```
 
 * Successful Response
   * Status Code: 201
@@ -403,67 +308,24 @@ Creates and returns a new spot.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
-    ```
-
 * Error Response: Body validation error
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
-      }
-    }
-    ```
+### Add Images to a Business based on the business's id
 
-### Add an Image to a Spot based on the Spot's id
-
-Create and return a new image for a spot specified by id.
+Create and return images for a business specified by id.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Business must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/images
+  * URL: /api/<biz_id>/images
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "url": "image url",
-      "preview": true
-    }
-    ```
 
 * Successful Response
   * Status Code: 200
@@ -471,77 +333,30 @@ Create and return a new image for a spot specified by id.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
+### Edit a Business
 
-### Edit a Spot
-
-Updates and returns an existing spot.
+Updates and returns an existing business.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Business must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/<biz_id>
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
-    }
-    ```
 
 * Successful Response
   * Status Code: 200
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
-    }
-    ```
 
 * Error Response: Body validation error
   * Status Code: 400
@@ -549,46 +364,21 @@ Updates and returns an existing spot.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
+### Delete a Business
 
-### Delete a Spot
-
-Deletes an existing spot.
+Deletes an existing Business.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Business must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spots/:spotId
+  * URL: /api/biz/<biz_id>
   * Body: none
 
 * Successful Response
@@ -597,25 +387,11 @@ Deletes an existing spot.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
 ## REVIEWS
 
@@ -635,54 +411,14 @@ Returns all the reviews written by the current user.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "Spot": {
-            "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ]
-        }
-      ]
-    }
-    ```
+### Get all Reviews by a Business's id
 
-### Get all Reviews by a Spot's id
-
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a business specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/biz/<biz_id>/reviews
   * Body: none
 
 * Successful Response
@@ -691,64 +427,23 @@ Returns all the reviews that belong to a spot specified by id.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36" ,
-          "User": {
-            "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "ReviewImages": [
-            {
-              "id": 1,
-              "url": "image url"
-            }
-          ],
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
+### Create a Review for a Business based on the Business's id
 
-### Create a Review for a Spot based on the Spot's id
-
-Create and return a new review for a spot specified by id.
+Create and return a new review for a business specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/biz/<biz_id>/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "review": "This was an awesome spot!",
-      "stars": 5,
-    }
-    ```
 
 * Successful Response
   * Status Code: 201
@@ -756,60 +451,23 @@ Create and return a new review for a spot specified by id.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
-    ```
-
 * Error Response: Body validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
 * Error response: Review from the current user already exists for the Spot
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "User already has a review for this spot",
-      "statusCode": 403
-    }
-    ```
 
 ### Add an Image to a Review based on the Review's id
 
@@ -819,16 +477,10 @@ Create and return a new image for a review specified by id.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: POST
-  * URL: /api/reviews/:reviewId/images
+  * URL: /api/reviews/<review_id>/images
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "url": "image url"
-    }
-    ```
 
 * Successful Response
   * Status Code: 200
@@ -836,25 +488,11 @@ Create and return a new image for a review specified by id.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "id": 1,
-      "url": "image url"
-    }
-    ```
-
 * Error response: Couldn't find a Review with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
 * Error response: Cannot add any more images because there is a maximum of 10
   images per resource
@@ -862,13 +500,6 @@ Create and return a new image for a review specified by id.
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Maximum number of images for this resource was reached",
-      "statusCode": 403
-    }
-    ```
 
 ### Edit a Review
 
@@ -878,17 +509,10 @@ Update and return an existing review.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/reviews/:reviewId
+  * URL: /api/reviews/<review_id>
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "review": "This was an awesome spot!",
-      "stars": 5,
-    }
-    ```
 
 * Successful Response
   * Status Code: 200
@@ -896,47 +520,17 @@ Update and return an existing review.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
-    }
-    ```
-
 * Error Response: Body validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5",
-      }
-    }
-    ```
-
 * Error response: Couldn't find a Review with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found",
-      "statusCode": 404
-    }
-    ```
 
 ### Delete a Review
 
@@ -946,7 +540,7 @@ Delete an existing review.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/reviews/:reviewId
+  * URL: /api/reviews/<review_id>
   * Body: none
 
 * Successful Response
@@ -954,371 +548,12 @@ Delete an existing review.
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
 
 * Error response: Couldn't find a Review with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## BOOKINGS
-
-### Get all of the Current User's Bookings
-
-Return all the bookings that the current user has made.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/bookings/current
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
-        {
-          "id": 1,
-          "spotId": 1,
-          "Spot": {
-            "id": 1,
-            "ownerId": 1,
-            "address": "123 Disney Lane",
-            "city": "San Francisco",
-            "state": "California",
-            "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
-            "name": "App Academy",
-            "price": 123,
-            "previewImage": "image url"
-          },
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
-    }
-    ```
-
-### Get all Bookings for a Spot based on the Spot's id
-
-Return all the bookings for a spot specified by id.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /api/spots/:spotId/bookings
-  * Body: none
-
-* Successful Response: If you ARE NOT the owner of the spot.
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
-        {
-          "spotId": 1,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20"
-        }
-      ]
-    }
-    ```
-
-* Successful Response: If you ARE the owner of the spot.
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Bookings": [
-        {
-          "User": {
-            "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "id": 1,
-          "spotId": 1,
-          "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Create a Booking from a Spot based on the Spot's id
-
-Create and return a new booking from a spot specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Spot must NOT belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/spots/:spotId/bookings
-  * Body:
-
-    ```json
-    {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
-    }
-    ```
-
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "endDate": "endDate cannot be on or before startDate"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
-      "statusCode": 403,
-      "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
-      }
-    }
-    ```
-
-### Edit a Booking
-
-Update and return an existing booking.
-
-* Require Authentication: true
-* Require proper authorization: Booking must belong to the current user
-* Request
-  * Method: PUT
-  * URL: /api/bookings/:bookingId
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "spotId": 1,
-      "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
-    }
-    ```
-
-* Error response: Body validation errors
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "endDate": "endDate cannot come before startDate"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Booking with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Booking couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Can't edit a booking that's past the end date
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Past bookings can't be modified",
-      "statusCode": 403
-    }
-    ```
-
-* Error response: Booking conflict
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Sorry, this spot is already booked for the specified dates",
-      "statusCode": 403,
-      "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
-      }
-    }
-    ```
-
-### Delete a Booking
-
-Delete an existing booking.
-
-* Require Authentication: true
-* Require proper authorization: Booking must belong to the current user or the
-  Spot must belong to the current user
-* Request
-  * Method: DELETE
-  * URL: /api/bookings/:bookingId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
-
-* Error response: Couldn't find a Booking with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Booking couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Bookings that have been started can't be deleted
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Bookings that have been started can't be deleted",
-      "statusCode": 403
-    }
-    ```
 
 ## IMAGES
 
@@ -1330,7 +565,7 @@ Delete an existing image for a Spot.
 * Require proper authorization: Spot must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spot-images/:imageId
+  * URL: /api/biz-images/<image_id>
   * Body: none
 
 * Successful Response
@@ -1367,7 +602,7 @@ Delete an existing image for a Review.
 * Require proper authorization: Review must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/review-images/:imageId
+  * URL: /api/review-images/<image_id>
   * Body: none
 
 * Successful Response
@@ -1396,14 +631,14 @@ Delete an existing image for a Review.
     }
     ```
 
-## Add Query Filters to Get All Spots
+## Add Query Filters to Get All Businesses
 
-Return spots filtered by query parameters.
+Return businesses filtered by query parameters.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/biz
   * Query Parameters
     * page: integer, minimum: 1, maximum: 10, default: 1
     * size: integer, minimum: 1, maximum: 20, default: 20
@@ -1421,50 +656,8 @@ Return spots filtered by query parameters.
     * Content-Type: application/json
   * Body:
 
-    ```json
-    {
-      "Spots":[
-        {
-          "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ],
-      "page": 2,
-      "size": 25
-    }
-    ```
-
 * Error Response: Query parameter validation errors
   * Status Code: 400
   * Headers:
     * Content-Type: application/json
   * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "page": "Page must be greater than or equal to 1",
-        "size": "Size must be greater than or equal to 1",
-        "maxLat": "Maximum latitude is invalid",
-        "minLat": "Minimum latitude is invalid",
-        "minLng": "Maximum longitude is invalid",
-        "maxLng": "Minimum longitude is invalid",
-        "minPrice": "Maximum price must be greater than or equal to 0",
-        "maxPrice": "Minimum price must be greater than or equal to 0"
-      }
-    }
-    ```

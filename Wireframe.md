@@ -85,6 +85,14 @@
       * photo4-div (margin: 0, padding: 0) 
     * left-nav-icon (position: absolute)
     * right-nav-icon (position: absolute)
+* body
+  * body-main
+    * business-user-crud
+    * menu-container
+    * location-hours-container
+    * amenities-container
+    * reviews
+  * sticky-side-bar
 
   
 

@@ -30,6 +30,7 @@ Yum, a Yelp clone, is a website where users can upload restaurant business pages
 
 ## Favorites
 * Users are able bookmark their favorite businesses for ease of access.
+* Users are able to go to their profile and look at their favorite businesses.
 
 ## Future Functionality
 

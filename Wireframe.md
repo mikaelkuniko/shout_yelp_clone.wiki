@@ -54,7 +54,15 @@
         * category-name
 
 * footer
-  * footer-contents-container (flex-direction: row)
+  * using Marc's footer
+
+## Business Page
+*header (width: 100%, margin: 0)
+  * Nav-bar
+   * using the previously constructed nav bar
+  * photo-header (flex-direction: row, width: 100%, margin: 0, position: relative)
+    * 
+
     
 
 

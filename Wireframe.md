@@ -57,11 +57,37 @@
   * using Marc's footer
 
 ## Business Page
-*header (width: 100%, margin: 0)
+* header (width: 100%, margin: 0)
   * Nav-bar
    * using the previously constructed nav bar
-  * photo-header (flex-direction: row, width: 100%, margin: 0, position: relative)
-    * 
+  * photo-header (width: 100%, margin: 0, padding: 0, position: relative)
+    * photo-content-container(position: absolute)
+      * photo-content
+        * photo-header-content (flex-direction: column)
+          * business-name
+          * business-review-container (flex-direction: row)
+            * stars-container
+              * stars
+            * reviews
+          * upper-header-details (flex-direction: row)
+            * claimed 
+            * expense
+            * business-type
+            * edit-button
+          * lower-header-details (flex-direction: row)
+            * hours-div
+            * see-hours-detail-div
+        * see-all-photos
+    * photo-carousel (flex-direction: row, width 100%, padding: 0, margin:0, position: relative)
+      * photo1-div (margin: 0, padding: 0)
+      * photo2-div (margin: 0, padding: 0)
+      * photo3-div (margin: 0, padding: 0)
+      * photo4-div (margin: 0, padding: 0) 
+    * left-nav-icon (position: absolute)
+    * right-nav-icon (position: absolute)
+  
+
+
 
     
 

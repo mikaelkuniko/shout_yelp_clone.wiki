@@ -10,7 +10,6 @@ All endpoints that require a current user to be logged in.
 * Error Response: Require authentication
   * Status Code: 401
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -29,7 +28,6 @@ correct role(s) or permission(s).
 * Error Response: Require proper authorization
   * Status Code: 403
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -47,21 +45,18 @@ Returns the information about the current user that is logged in.
 * Request
   * Method: GET
   * URL: /api/session
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith"
+      "username": "Demo",
+      "email": "demo@aa.io"
     }
     ```
 
@@ -75,42 +70,36 @@ information.
   * Method: POST
   * URL: /api/session
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
-      "password": "secret password"
+      "email": "demo@aa.io",
+      "password": "password"
     }
     ```
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
-      "token": ""
+      "username": "Demo",
+      "email": "demo@aa.io"
     }
     ```
 
 * Error Response: Invalid credentials
   * Status Code: 401
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Invalid credentials",
+      "errors": "Unauthorized",
       "statusCode": 401
     }
     ```
@@ -118,17 +107,12 @@ information.
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "credential": "Email or username is required",
-        "password": "Password is required"
-      }
+      "errors": "Unauthorized",
+      "statusCode": 400
     }
     ```
 
@@ -142,46 +126,38 @@ user's information.
   * Method: POST
   * URL: /api/users
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
-      "password": "secret password"
+      "username": "Demo",
+      "email": "demo@aa.io",
+      "password": "password"
     }
     ```
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
-      "token": ""
+      "username": "Demo",
+      "email": "demo@aa.io"
     }
     ```
 
 * Error response: User already exists with the specified email
-  * Status Code: 403
+  * Status Code: 401
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
       "message": "User already exists",
-      "statusCode": 403,
+      "statusCode": 401,
       "errors": {
         "email": "User with that email already exists"
       }
@@ -189,15 +165,14 @@ user's information.
     ```
 
 * Error response: User already exists with the specified username
-  * Status Code: 403
+  * Status Code: 401
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
     {
       "message": "User already exists",
-      "statusCode": 403,
+      "statusCode": 401,
       "errors": {
         "username": "User with that username already exists"
       }
@@ -207,7 +182,6 @@ user's information.
 * Error response: Body validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -231,7 +205,7 @@ user's information.
 * Request
   * Method: GET
   * URL: /api/biz/<biz_id>
-  * Body: none
+  * Body:
 
 ### Get all Businesses
 
@@ -241,12 +215,11 @@ Returns at least 10 restaurants on one page.
 * Request
   * Method: GET
   * URL: /api/biz
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Get all Businesses owned by the Current User
@@ -257,12 +230,11 @@ Returns all the businesses owned (created) by the current user.
 * Request
   * Method: GET
   * URL: /api/biz/current
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Get details of a Business from an id
@@ -273,21 +245,16 @@ Returns the details of a business specified by its id.
 * Request
   * Method: GET
   * URL: /api/biz/<biz_id>
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
-
-    ```json
-    ```
 
 * Error response: Couldn't find a business with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Create a Business
@@ -299,19 +266,16 @@ Creates and returns a new business.
   * Method: POST
   * URL: /api/biz
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Successful Response
   * Status Code: 201
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error Response: Body validation error
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Add Images to a Business based on the business's id
@@ -324,19 +288,16 @@ Create and return images for a business specified by id.
   * Method: POST
   * URL: /api/<biz_id>/images
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Edit a Business
@@ -349,25 +310,21 @@ Updates and returns an existing business.
   * Method: PUT
   * URL: /api/<biz_id>
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error Response: Body validation error
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Delete a Business
@@ -379,18 +336,16 @@ Deletes an existing Business.
 * Request
   * Method: DELETE
   * URL: /api/biz/<biz_id>
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ## REVIEWS
@@ -403,12 +358,11 @@ Returns all the reviews written by the current user.
 * Request
   * Method: GET
   * URL: /api/reviews/current
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Get all Reviews by a Business's id
@@ -419,18 +373,16 @@ Returns all the reviews that belong to a business specified by id.
 * Request
   * Method: GET
   * URL: /api/biz/<biz_id>/reviews
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Create a Review for a Business based on the Business's id
@@ -442,31 +394,26 @@ Create and return a new review for a business specified by id.
   * Method: POST
   * URL: /api/biz/<biz_id>/reviews
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Successful Response
   * Status Code: 201
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error Response: Body validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Review from the current user already exists for the Spot
   * Status Code: 403
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Add an Image to a Review based on the Review's id
@@ -479,26 +426,22 @@ Create and return a new image for a review specified by id.
   * Method: POST
   * URL: /api/reviews/<review_id>/images
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Review with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Cannot add any more images because there is a maximum of 10
   images per resource
   * Status Code: 403
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Edit a Review
@@ -511,25 +454,21 @@ Update and return an existing review.
   * Method: PUT
   * URL: /api/reviews/<review_id>
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error Response: Body validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Review with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ### Delete a Review
@@ -541,18 +480,16 @@ Delete an existing review.
 * Request
   * Method: DELETE
   * URL: /api/reviews/<review_id>
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error response: Couldn't find a Review with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 ## IMAGES
@@ -566,12 +503,11 @@ Delete an existing image for a Spot.
 * Request
   * Method: DELETE
   * URL: /api/biz-images/<image_id>
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -584,7 +520,6 @@ Delete an existing image for a Spot.
 * Error response: Couldn't find a Spot Image with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -603,12 +538,11 @@ Delete an existing image for a Review.
 * Request
   * Method: DELETE
   * URL: /api/review-images/<image_id>
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -621,7 +555,6 @@ Delete an existing image for a Review.
 * Error response: Couldn't find a Review Image with the specified id
   * Status Code: 404
   * Headers:
-    * Content-Type: application/json
   * Body:
 
     ```json
@@ -642,22 +575,14 @@ Return businesses filtered by query parameters.
   * Query Parameters
     * page: integer, minimum: 1, maximum: 10, default: 1
     * size: integer, minimum: 1, maximum: 20, default: 20
-    * minLat: decimal, optional
-    * maxLat: decimal, optional
-    * minLng: decimal, optional
-    * maxLng: decimal, optional
-    * minPrice: decimal, optional, minimum: 0
-    * maxPrice: decimal, optional, minimum: 0
-  * Body: none
+  * Body:
 
 * Successful Response
   * Status Code: 200
   * Headers:
-    * Content-Type: application/json
   * Body:
 
 * Error Response: Query parameter validation errors
   * Status Code: 400
   * Headers:
-    * Content-Type: application/json
   * Body:

@@ -47,8 +47,16 @@
     * show-more-activities button
 
   * categories-container (flex-direction: column)
+    * categories-header
+    * categories-cards-container (flex-direction: row, flex-wrap: wrap, justify-content: space-between)
+      * category-card (flex-direction: column)
+        * category-icon
+        * category-name
 
-* Footer
+* footer
+  * footer-contents-container (flex-direction: row)
+    
+
 
 
 

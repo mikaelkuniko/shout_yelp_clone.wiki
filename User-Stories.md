@@ -81,13 +81,6 @@ ye
     * I can ask the businesses my own questions.
       * So that I can ask businesses if they stock a certain product or are open on a specific holiday.
 
-* As a logged in and verified owner, I want to be able to respond to other user's reviews by clicking a 'Reply' button to any associated user review.
-   * I can interact with my customers.
-     * So that I can provide feedback for customers' opinions.
-
-* As a logged in and verified owner, I want to be able to respond to other user's questions by clicking a 'Reply' button to any associated user question.
-   * I can interact with my customers.
-     * So that I can provide relevant answers for customers' questions.
 
 ### Updating Business Pages
 
@@ -128,6 +121,8 @@ ye
   * I can utilize a filter to filter through the reviews that are the highest rated or lowest rated.
     * So I can evaluate the business by viewing it's highest and lowest rated reviews.
 
+## Potential functionality
+
 ## Maps
 
 ### Location based services
@@ -140,8 +135,15 @@ ye
   * I can set a location to view businesses near a current location.
     * So I can plan to eat a restaurant or visit a business that is located near my vacation location.
 
+### Business Page
 
+* As a logged in and verified owner, I want to be able to respond to other user's reviews by clicking a 'Reply' button to any associated user review.
+   * I can interact with my customers.
+     * So that I can provide feedback for customers' opinions.
 
+* As a logged in and verified owner, I want to be able to respond to other user's questions by clicking a 'Reply' button to any associated user question.
+   * I can interact with my customers.
+     * So that I can provide relevant answers for customers' questions.
 
 
 

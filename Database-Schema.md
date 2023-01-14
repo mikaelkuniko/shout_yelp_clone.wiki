@@ -86,7 +86,7 @@
 
 ## `Join Tables`
 
-# `favorites`
+### `favorites`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -96,7 +96,7 @@
 * `user_id` references `users` table
 * `business_id` references `businesses` table
 
-# `business_amenities`
+### `business_amenities`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -106,7 +106,7 @@
 * `business_id` references `businesses` table
 * `amenities_id` references `amenities` table
 
-# `business_types`
+### `business_types`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -116,7 +116,7 @@
 * `type_id` references `type` table
 * `business_id` references `businesses` table
 
-# `useful_reviews`
+### `useful_reviews`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -126,7 +126,7 @@
 * `user_id` references `users` table
 * `review_id` references `reviews` table
 
-# `cool_reviews`
+### `cool_reviews`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
@@ -136,7 +136,7 @@
 * `user_id` references `users` table
 * `review_id` references `reviews` table
 
-# `funny_reviews`
+### `funny_reviews`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|

@@ -1,2 +1,2 @@
 # Database Schema
-![shout_diagram](https://user-images.githubusercontent.com/72410777/212426455-6716ae71-5c9c-4c78-a1b7-e64604d24473.png)
+![shout_schema](https://user-images.githubusercontent.com/72410777/212441119-d45f0c27-3134-4aff-ad3d-8c429bd4e22d.png)

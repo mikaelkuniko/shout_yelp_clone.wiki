@@ -92,7 +92,7 @@
     * location-hours-container
     * amenities-container
     * reviews
-  * sticky-side-bar
+  * sticky-side-bar (position: sticky)
 
   
 

@@ -86,8 +86,9 @@
     * left-nav-icon (position: absolute)
     * right-nav-icon (position: absolute)
 * body
-  * body-main
+  * body-main (flex-direction:)
     * business-user-crud
+
     * menu-container
     * location-hours-container
     * amenities-container

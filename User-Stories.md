@@ -8,7 +8,7 @@
   * I would like to be able to enter my email, username, and preferred password on a clearly laid out form.
   * I would like the website to log me in upon successful completion of the sign-up form.
   * When I enter invalid data on the sign-up form:
-    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries with the exception of my password so I can attempt to sign up without needing to refill data I had already entered valid data into
+    * I would like the website to inform me of the validations I failed to pass, and repopulate the form with my valid entries with the exception of my password so I can attempt to sign up without needing to refill data I had already entered valid data into.
 
 ### Log in
 
@@ -55,10 +55,10 @@
       * So that when I realize I may have misjudged the business , I can easily remove my review.
 
 ### Interacting with Reviews
+* Future functionality
 * As a logged in user, I want to be able to interact with other reviews by clicking a button associated with the review being helpful, cool, or interesting.
     * I can click the associated button to interact with another user's review.
       * So that I can provide my opinion to other user's reviews.
-ye
 
 ## Business Page
 
@@ -77,6 +77,7 @@ ye
     * I can view the most relevant businesses.
       * So that I can view businesses and their details.
 
+* Future functionality
 * As a logged in or logged out user, I want to be able to ask businesses questions regarding their services.
     * I can ask the businesses my own questions.
       * So that I can ask businesses if they stock a certain product or are open on a specific holiday.
@@ -103,19 +104,18 @@ ye
   * I can use a search bar to search through the businesses that have been posted.
     * So I can find a business that has the type of products I need.
 
-### Filter Business Pages
-
+### Filter Business Pages (Future functionality)
 * As a logged in or logged out user, I want to be able to filter through all businesses using my desired filters.
   * I can utilize a filter to filter through the businesses that are the highest rated or open currently.
     * So I can choose a business that is currently open and has the highest reviews.
 
-### Search Reviews
+### Search Reviews (Future functionality)
 
 * As a logged in or logged out user, I want to be able to search through the reviews of a specific business.
   * I can use a search bar for specific keywords to search through the reviews that have been posted.
     * So I can find a review with a specific product that I need in order to see if the business stocks it or to view other users' opinions of the product.
 
-### Filter Reviews
+### Filter Reviews (Future functionality)
 
 * As a logged in or logged out user, I want to be able to filter through all reviews using my desired filters.
   * I can utilize a filter to filter through the reviews that are the highest rated or lowest rated.

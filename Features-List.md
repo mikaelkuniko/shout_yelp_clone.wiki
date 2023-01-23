@@ -13,12 +13,9 @@ Yum, a Yelp clone, is a website where users can upload restaurant business pages
 ## Reviews / Ratings
 * Users are able to view other users' reviews for a business.
 * Users are able to create and edit their own reviews for business.
-* Users are able to create multiple reviews for a business.
-* Users are able to interact with other user's reviews by clicking a button which marks the review as useful, cool, or interesting.
 
 ## Search / Filters
 * Users are able to find a specific type of business by utilizing a search or filter.
-* Users are able to filter businesses by ratings or number of reviews.
 
 ## Business Page
 * Users can create their own personal business pages.
@@ -41,5 +38,11 @@ Yum, a Yelp clone, is a website where users can upload restaurant business pages
 * Users that are verified owners of the business are able to respond to other users' reviews.
 * Users that are verified owners of the business are able to respond to other users' questions.
 
+## Review
+* Users are able to interact with other user's reviews by clicking a button which marks the review as useful, cool, or interesting.
+
 ## User
 * Users are able to access their profile page to view User details and favorites.
+
+## Search / Filter
+* Users are able to filter businesses by ratings or number of reviews.
